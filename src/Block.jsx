@@ -2,7 +2,7 @@ import React from 'react';
 
 const defaultCurrencies = ['RUB', 'USD', 'EUR', 'GBP'];
 
-export const Block = ({ value, currency, onChangeValue, onChangeCurrency }) => (
+export const Block = ({ value, currency, onChangeValue, onChangeCurrency, disabled }) => (
   <div className="block">
     <ul className="currencies">
       {defaultCurrencies.map((cur) => (
@@ -21,6 +21,7 @@ export const Block = ({ value, currency, onChangeValue, onChangeCurrency }) => (
       </li>
     </ul>
     <input
+      disabled = {disabled}
       onChange={(e) => onChangeValue(e.target.value)}
       value={value}
       type="number"
@@ -28,3 +29,4 @@ export const Block = ({ value, currency, onChangeValue, onChangeCurrency }) => (
     />
   </div>
 );
+
